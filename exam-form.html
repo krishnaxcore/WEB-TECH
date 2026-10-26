@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Form | GCET Jammu</title>
+
+    <link rel="stylesheet" href="Style2.css.css">
+</head>
+
+<body>
+
+    
+
+    <header class="dashboard-header">
+
+        <div class="dashboard-container">
+
+            <div class="college-logo-area">
+
+                <div class="college-logo">
+                    GCET
+                </div>
+
+                <div>
+                    <h2>GCET Jammu</h2>
+                    <p>Student Portal</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    
+    <nav class="dashboard-nav">
+
+        <div class="dashboard-container nav-menu">
+
+            <a href="student-profile.html">
+                🏠 Home
+            </a>
+
+            <a href="admission.html">
+                📝 Admission Form
+            </a>
+
+            <a href="WEB-TECH/exam-form.html" class="active">
+                📄 Exam Form
+            </a>
+
+            <a href="Admit-card.html">
+                🎫 Admit Card
+            </a>
+
+            <a href="#">
+                🏅 Results
+            </a>
+
+            <a href="student-login.html">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    
+
+    <main class="dashboard-container admission-main">
+
+        <div class="form-heading">
+
+            <p>STUDENT PORTAL</p>
+
+            <h1>Examination Form</h1>
+
+            <span>
+                Fill the examination form carefully before submission.
+            </span>
+
+        </div>
+
+
+        <form id="examForm">
+
+
+           
+
+            <section class="form-section">
+
+                <div class="section-heading">
+
+                    <p>01 · EXAMINATION DETAILS</p>
+
+                    <h2>Exam Information</h2>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Examination Type *</label>
+
+                        <select required>
+
+                            <option value="">
+                                Select Examination
+                            </option>
+
+                            <option>
+                                End Semester Examination
+                            </option>
+
+                            <option>
+                                Mid Semester Examination
+                            </option>
+
+                            <option>
+                                Backlog Examination
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Semester *</label>
+
+                        <select required>
+
+                            <option value="">
+                                Select Semester
+                            </option>
+
+                            <option>1st Semester</option>
+                            <option>2nd Semester</option>
+                            <option>3rd Semester</option>
+                            <option>4th Semester</option>
+                            <option>5th Semester</option>
+                            <option>6th Semester</option>
+                            <option>7th Semester</option>
+                            <option>8th Semester</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Academic Session *</label>
+
+                        <select required>
+
+                            <option value="">
+                                Select Session
+                            </option>
+
+                            <option>2025-26</option>
+                            <option>2026-27</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Exam Centre *</label>
+
+                        <select required>
+
+                            <option value="">
+                                Select Centre
+                            </option>
+
+                            <option>
+                                GCET Jammu
+                            </option>
+
+                            <option>
+                                GCET Main Campus
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+
+            <section class="form-section">
+
+                <div class="section-heading">
+
+                    <p>02 · STUDENT INFORMATION</p>
+
+                    <h2>Student Details</h2>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Student Name *</label>
+
+                        <input type="text" value="GABIMARU" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Student ID *</label>
+
+                        <input type="text" value="GCET2024CSE101" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Roll Number *</label>
+
+                        <input type="text" value="23CSE101" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Course *</label>
+
+                        <input type="text" value="B.Tech Computer Engineering" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Section *</label>
+
+                        <select required>
+
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Mobile Number *</label>
+
+                        <input type="tel" placeholder="Enter mobile number" required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+
+            <section class="form-section">
+
+                <div class="section-heading">
+
+                    <p>03 · SUBJECTS</p>
+
+                    <h2>Select Examination Subjects</h2>
+
+                </div>
+
+
+                <div class="subject-list">
+
+                    <label>
+                        <input type="checkbox" required>
+                        Web Technology
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Database Management System
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Operating System
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Computer Networks
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Software Engineering
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            
+
+            <section class="form-section">
+
+                <div class="section-heading">
+
+                    <p>04 · EXAMINATION FEE</p>
+
+                    <h2>Fee Details</h2>
+
+                </div>
+
+
+                <div class="fee-box">
+
+                    <div>
+
+                        <span>Examination Fee</span>
+
+                        <strong>₹ 1500</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Late Fee</span>
+
+                        <strong>₹ 0</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Total Amount</span>
+
+                        <strong>₹ 1500</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+           
+
+            <section class="form-section declaration">
+
+                <label>
+
+                    <input type="checkbox" required>
+
+                    I confirm that all the information provided above
+                    is correct and I am eligible to appear for the examination.
+
+                </label>
+
+            </section>
+
+
+            
+
+            <div class="form-buttons">
+
+                <button type="reset" class="reset-btn">
+                    Clear Form
+                </button>
+
+                <button type="submit" class="submit-btn">
+                    Submit Examination Form
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </main>
+
+
+    
+
+    <footer class="dashboard-footer">
+
+        <p>
+            © 2026 GCET Jammu · Student Portal
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        document.getElementById("examForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            alert("Examination Form Submitted Successfully!");
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

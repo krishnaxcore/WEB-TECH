@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | GCET College</title>
+
+    <link rel="stylesheet" href="Style2.css.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <div class="container header-top">
+
+            <div>
+                <h1>GCET College</h1>
+                <p>Government College of Engineering & Technology</p>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <section class="login-section">
+
+        <div class="login-box">
+
+            <h2>Student Login</h2>
+
+            <p>Enter your Student ID and Password</p>
+
+            <form id="loginForm">
+
+                <label for="studentId">Student ID</label>
+
+                <input type="text" id="studentId" placeholder="Enter Student ID" required>
+
+                <label for="password">Password</label>
+
+                <input type="password" id="password" placeholder="Enter Password" required>
+
+                <button type="submit">Login</button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const studentId = document.getElementById("studentId").value;
+            const password = document.getElementById("password").value;
+
+            if (studentId === "101" && password === "1") {
+
+                window.location.href = "student-profile.html";
+
+            } else {
+
+                document.getElementById("loginMessage").innerText =
+                    "Invalid Student ID or Password";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
