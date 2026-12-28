@@ -1,0 +1,13 @@
+<?php
+require 'config/db.php';
+$products = $conn->query("SELECT * FROM products ORDER BY id DESC")->fetchAll();
+$pageTitle='Shop all'; $activePage='shop'; include 'header.php';
+?>
+<main class="page-main"><section class="page-intro"><p class="eyebrow">THE SHOP</p><h1>Find something <em>good.</em></h1><p>Browse our little collection of useful things and everyday favourites.</p></section>
+<section class="shop-tools"><div class="filter-buttons" aria-label="Filter products"><button class="filter-button selected" data-category="All">Everything</button><button class="filter-button" data-category="Electronics">Tech</button><button class="filter-button" data-category="Clothing">Clothing</button><button class="filter-button" data-category="Accessories">Accessories</button><button class="filter-button" data-category="Home">Home</button></div><label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Search the collection..." aria-label="Search products"></label></section>
+<p class="result-line" id="result-count">A few good things for you.</p>
+<script>window.SHOP_PRODUCTS = <?= json_encode($products, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP) ?>;</script>
+<section class="product-grid shop-products" id="all-products"></section><p class="empty-state" id="empty-state" hidden>No matches yet. Try another search or category.</p>
+<section class="cart-section" id="cart-area"><div class="section-heading"><div><p class="eyebrow">YOUR LITTLE PILE</p><h2>Your shopping <em>bag.</em></h2></div><button class="text-link clear-cart" id="clear-cart">Clear bag ×</button></div><div class="cart-layout"><div class="cart-items" id="cart-items"><p class="cart-empty">Your bag is empty for now. Find something you like above.</p></div><aside class="cart-summary"><p class="eyebrow">THE TOTAL</p><div class="summary-row"><span>Items</span><strong id="cart-quantity">0</strong></div><div class="summary-row summary-total"><span>Subtotal</span><strong id="cart-total">₹0</strong></div><p class="summary-note">Demo only — no real payment or checkout.</p><button class="button button-dark full-button" id="demo-checkout">Looks good ↗</button></aside></div></section></main>
+<div class="modal-backdrop" id="product-modal" hidden><section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name"><button class="modal-close" id="modal-close" aria-label="Close">×</button><img id="modal-image" src="" alt=""><div class="modal-copy"><p class="eyebrow" id="modal-category"></p><h2 id="modal-name"></h2><p class="modal-price" id="modal-price"></p><p id="modal-description"></p><button class="button button-dark" id="modal-add">Add to bag +</button></div></section></div>
+<?php include 'footer.php'; ?>
