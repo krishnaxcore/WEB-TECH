@@ -1,0 +1,27 @@
+-- Run this file once in phpMyAdmin after selecting the gcet_jammu database.
+CREATE TABLE IF NOT EXISTS student_academics (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ student_db_id INT UNSIGNED NOT NULL UNIQUE,
+ mobile VARCHAR(20) NULL, branch VARCHAR(120) NULL, semester VARCHAR(30) NULL,
+ academic_session VARCHAR(30) NULL, batch VARCHAR(30) NULL, section VARCHAR(10) NULL,
+ attendance DECIMAL(5,2) NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ CONSTRAINT fk_academic_student FOREIGN KEY(student_db_id) REFERENCES students(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS exam_schedule (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, course VARCHAR(120) NOT NULL, semester VARCHAR(30) NOT NULL,
+ academic_session VARCHAR(30) NOT NULL, subject VARCHAR(150) NOT NULL, exam_date DATE NOT NULL,
+ timing VARCHAR(80) NOT NULL, exam_centre VARCHAR(150) NOT NULL DEFAULT 'GCET Jammu',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS semester_results (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, student_db_id INT UNSIGNED NOT NULL, semester VARCHAR(30) NOT NULL,
+ sgpa DECIMAL(4,2) NOT NULL, credits INT UNSIGNED NOT NULL DEFAULT 0, result_status VARCHAR(30) NOT NULL DEFAULT 'PASS',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, UNIQUE KEY uq_student_semester(student_db_id,semester),
+ CONSTRAINT fk_sem_result_student FOREIGN KEY(student_db_id) REFERENCES students(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS subject_results (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, semester_result_id INT UNSIGNED NOT NULL, subject VARCHAR(150) NOT NULL,
+ maximum_marks INT UNSIGNED NOT NULL DEFAULT 100, marks_obtained INT UNSIGNED NOT NULL, grade VARCHAR(10) NOT NULL,
+ status VARCHAR(30) NOT NULL DEFAULT 'PASS',
+ CONSTRAINT fk_subject_semester FOREIGN KEY(semester_result_id) REFERENCES semester_results(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
